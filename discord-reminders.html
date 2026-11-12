@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discord Reminders, Kaela Baughs</title>
-<meta name="description" content="Case study: how Kaela Baughs built a scheduled reminder system that pushes every recurring task to her team, with no missed scheduled tasks since launch.">
+<title>One Team Queue in Discord, Kaela Baughs</title>
+<meta name="description" content="Case study: how Kaela Baughs moved her team's scheduled tasks and 100+ daily emails into one queue in Discord, so no one has to check three inboxes or remember a task again.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +34,13 @@
   <div class="container stack" style="gap: 24px">
     <a href="index.html#case-studies" class="back-link small">&larr; All case studies</a>
     <p class="eyebrow">Case study &nbsp;·&nbsp; Linden Lab</p>
-    <h1 class="case-page-title">Making sure the team never misses a scheduled task</h1>
-    <p class="hero-intro">Our team tracked recurring work in a shared channel and calendar invites, and both only worked if someone remembered to check them. After a client event was missed, I built a reminder system that sends every task to the whole team right when it's due. We haven't missed a scheduled task since it launched.</p>
+    <h1 class="case-page-title">Bringing the team's work into one queue</h1>
+    <p class="hero-intro">Our team's work came from two places that both waited to be checked: scheduled tasks in a channel and calendar invites, and 100+ emails a day spread across three shared inboxes. I moved both into Discord, where the work now comes to the team as a queue they handle and check off. We haven't missed a scheduled task since October, and since November no one has had to check an inbox by hand.</p>
     <div class="case-meta">
       <div><p class="small muted">Role</p><p>Customer Success Specialist</p></div>
       <div><p class="small muted">Company</p><p>Linden Lab</p></div>
-      <div><p class="small muted">Scope</p><p>Internal account management and operations team</p></div>
-      <div><p class="small muted">Launched</p><p>October 2026</p></div>
+      <div><p class="small muted">Scope</p><p>Internal operations team, three client accounts</p></div>
+      <div><p class="small muted">Launched</p><p>Reminders October 2026, inbox November 2026</p></div>
     </div>
   </div>
 </section>
@@ -49,10 +49,10 @@
 <section class="section-tight theme-green">
   <div class="container">
     <div class="stats stats-plain">
-      <div><p class="stat">0</p><p class="small muted">missed scheduled tasks since launch on October 3, 2026</p></div>
-      <div><p class="stat">24</p><p class="small muted">reminders a week: 3 daily tasks, every day of the year, plus 3 weekly tasks</p></div>
-      <div><p class="stat">4</p><p class="small muted">cadences: daily, weekly, monthly and date-specific, with dates already set through 2027</p></div>
-      <div><p class="stat">1</p><p class="small muted">notecard holds every reminder, so the team can edit it without writing code</p></div>
+      <div><p class="stat">0</p><p class="small muted">missed scheduled tasks since the reminders launched on October 3, 2026</p></div>
+      <div><p class="stat">100+</p><p class="small muted">emails a day now arrive in Discord as cards the team can work through</p></div>
+      <div><p class="stat">3</p><p class="small muted">shared inboxes the team used to check a few times an hour, now checked by no one</p></div>
+      <div><p class="stat">1</p><p class="small muted">place the team works from, instead of a channel, a calendar and three inboxes</p></div>
     </div>
   </div>
 </section>
@@ -63,16 +63,17 @@
 
     <div class="case-block">
       <p class="eyebrow">The problem</p>
-      <h2 class="card-title case-h2">A shared channel only works if someone checks it</h2>
-      <p>Our team works every day of the year, and much of that work is recurring: daily checks, weekly payouts and reporting, and one-off dates for client events and planned changes. All of it lived in two places, a to-do channel in Discord and Google Calendar invites. If someone forgot to check either one, the task was missed.</p>
-      <p>That is exactly what happened. A client had a scheduled event that required our team to grant access and set up their audio stream beforehand. No one was reminded, the setup never happened, and the client's event suffered for it. Soon after, the same thing happened to a different client on another account. I came in a few days later to find the missed setup and disappointed messages waiting for us.</p>
+      <h2 class="card-title case-h2">Too many places to check, and all of them waited for us</h2>
+      <p>Our team works every day of the year across three client accounts. The work reaches us in two ways. Some of it is scheduled: daily checks, weekly payouts and reporting, and one-off dates for client events and planned changes. The rest comes in from customers: support requests, sales, notices, in-world messages and questions, more than 100 emails a day across three shared inboxes.</p>
+      <p>Scheduled work lived in a to-do channel in Discord and in Google Calendar invites. Customer requests lived in the inboxes. To stay on top of it, someone had to check each inbox a few times every hour during a shift, then switch tools to actually do the work. Every task depended on someone remembering to look.</p>
+      <p>That broke down. A client had a scheduled event that required our team to grant access and set up their audio stream beforehand. No one was reminded, the setup never happened, and the client's event suffered for it. Soon after, the same thing happened to a different client on another account.</p>
     </div>
 
     <div class="case-block">
       <p class="eyebrow">What I found</p>
-      <h2 class="card-title case-h2">The tracking existed. The trigger didn't.</h2>
-      <p>We weren't missing information. Every task was written down somewhere. The problem was that both systems waited for a person to go looking. On a busy day, nothing told the team a task was due, so the work depended entirely on memory.</p>
-      <p>Adding more channels or better notes would not have fixed that. The reminder had to come to the team, on schedule, without anyone needing to remember to look.</p>
+      <h2 class="card-title case-h2">The information existed. Nothing brought it to us.</h2>
+      <p>We weren't missing information. Every task was written down and every request was sitting in an inbox. The problem was that every one of those places waited for a person to go looking, and the team was splitting one job across too many tools.</p>
+      <p>The fix had to do two things: bring the work to the team on its own, and put it all in the one tool the team already had open all day, Discord.</p>
     </div>
 
   </div>
@@ -83,42 +84,42 @@
   <div class="container stack" style="gap: 40px">
     <div class="section-intro">
       <p class="eyebrow">Before and after</p>
-      <h2 class="section-title">From waiting to be checked to showing up on time</h2>
-      <p class="lead muted">The same task, before and after the reminder system.</p>
+      <h2 class="section-title">From five places to check to one queue</h2>
+      <p class="lead muted">How a task or a customer request reaches the team, before and after.</p>
     </div>
 
     <div class="flow-compare">
       <div class="flow flow-before">
         <p class="flow-head">Before</p>
         <ol>
-          <li><span class="flow-num">1</span><p>A task is posted in the to-do channel or sent as a calendar invite.</p></li>
-          <li class="flow-split"><span class="flow-num">2</span><div class="split-pair"><p>To-do channel</p><p>Calendar invite</p></div><p class="small muted">Both wait for someone to check them. Nothing reaches the team on its own.</p></li>
-          <li class="flow-pain"><span class="flow-num">3</span><p>On a busy day, no one checks in time.</p></li>
-          <li class="flow-pain"><span class="flow-num">4</span><p>The task is missed, and the client notices before we do.</p></li>
+          <li class="flow-split"><span class="flow-num">1</span><div class="split-pair"><p>Scheduled task in a channel or calendar</p><p>Customer email in one of 3 inboxes</p></div><p class="small muted">Nothing reaches the team on its own.</p></li>
+          <li><span class="flow-num">2</span><p>Someone checks the channel, the calendar and each inbox, a few times an hour.</p></li>
+          <li class="flow-pain"><span class="flow-num">3</span><p>On a busy day, something doesn't get checked in time.</p></li>
+          <li class="flow-pain"><span class="flow-num">4</span><p>The task is missed or the reply is late, and the client notices before we do.</p></li>
         </ol>
       </div>
 
       <div class="flow flow-after">
         <p class="flow-head">After</p>
         <ol>
-          <li><span class="flow-num">1</span><p>The task is added once to the reminder notecard, with its schedule.</p></li>
-          <li class="flow-key"><span class="flow-num">2</span><p>When it's due, the reminder is sent to the team's Discord automatically.</p></li>
-          <li class="flow-key"><span class="flow-num">3</span><p>The whole team's role is pinged, so everyone gets the notification.</p></li>
-          <li><span class="flow-num">4</span><p>Someone handles the task and marks it with a checkmark, so the team can see it's done.</p></li>
+          <li><span class="flow-num">1</span><p>A task comes due, or a customer email arrives.</p></li>
+          <li class="flow-key"><span class="flow-num">2</span><p>It's posted to that account's Discord channel automatically.</p></li>
+          <li class="flow-key"><span class="flow-num">3</span><p>The team works through it like a queue, in the tool they already have open.</p></li>
+          <li><span class="flow-num">4</span><p>Whoever handles it marks it with a checkmark, so everyone can see it's done.</p></li>
         </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WHAT I DESIGNED (cream) -->
+<!-- PART 1: REMINDERS (cream) -->
 <section class="section theme-cream">
   <div class="container case-body">
 
     <div class="case-block">
-      <p class="eyebrow">What I designed</p>
-      <h2 class="card-title case-h2">How it works</h2>
-      <p>The whole system runs inside tools the team already used every day. There is no separate server or hosted service to maintain.</p>
+      <p class="eyebrow">Part 1 &nbsp;·&nbsp; Scheduled work</p>
+      <h2 class="card-title case-h2">Reminders that arrive when a task is due</h2>
+      <p>I started with the work that had already failed us. Every recurring and one-off task now lives in one list, and when it's due the reminder is sent to the team's Discord on its own. The whole system runs inside tools the team already used every day, with no separate server to maintain.</p>
       <ol class="pipeline">
         <li><span class="pipeline-num">1</span><p class="mini-title">Config notecard</p><p class="small muted">Each reminder is one entry: what to post, and when.</p></li>
         <li><span class="pipeline-num">2</span><p class="mini-title">LSL script</p><p class="small muted">A script in Second Life reads the notecard and checks which reminders are due.</p></li>
@@ -161,13 +162,6 @@
             <p><span class="chat-role">@Operations Team</span></p>
           </div>
         </div>
-        <div class="chat-msg">
-          <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
-          <div class="chat-content">
-            <p class="chat-meta"><span class="chat-name">Team Reminders</span><span class="chat-tag">APP</span><span class="chat-time">Oct 15 at 1:55 PM</span></p>
-            <p class="chat-title">All hands meeting in 5 minutes <span class="chat-role">@Operations Team</span></p>
-          </div>
-        </div>
       </div>
       <p class="small muted">Recreated example. Task names and details have been changed for confidentiality.</p>
     </div>
@@ -177,18 +171,104 @@
       <div class="designed-grid">
         <div><h3 class="mini-title">Editable without code</h3><p class="muted">I'm the only person on the team who reads code, so I chose a Second Life notecard as the input. The team already works in Second Life every day, and a notecard is plain text anyone can open and edit.</p></div>
         <div><h3 class="mini-title">Pings the whole team</h3><p class="muted">Every reminder tags the team's role instead of one person, so a task never depends on whoever happens to be online.</p></div>
-        <div><h3 class="mini-title">Four cadences</h3><p class="muted">Daily reminders run every day to match a team that works all year. Weekly, monthly and date-specific reminders cover reporting, payouts and planned changes, with dates already set through 2027.</p></div>
+        <div><h3 class="mini-title">Four cadences</h3><p class="muted">Daily, weekly, monthly and date-specific reminders cover checks, reporting, payouts and planned changes, with dates already set through 2027.</p></div>
         <div><h3 class="mini-title">Checklists for multi-step tasks</h3><p class="muted">Tasks with several parts, like launching a promotion, arrive as a list so each step is visible instead of buried in one line.</p></div>
-        <div><h3 class="mini-title">Step-by-step guide</h3><p class="muted">Wrote instructions for adding and editing reminders, so the system doesn't live only in my head.</p></div>
-        <div><h3 class="mini-title">Tested with the team</h3><p class="muted">Asked the team for thorough testing and feedback before we relied on it day to day.</p></div>
       </div>
     </div>
 
     <div class="case-block">
-      <p class="eyebrow">How I built it</p>
-      <h2 class="card-title case-h2">From standup to working tool in about two weeks</h2>
-      <p>No one asked for a fix. I raised the problem in one of our standups and came back a week or two later with a working solution. I had been dealing with the same gaps every day, so I built the first set of reminders from what already lived in our to-do channel and calendar invites, then put the team on testing it.</p>
-      <p>I prototyped the first version with AI assistance, then wrote and edited much of the code myself. I maintain and extend it weekly, adding reminders and adjusting schedules as our work changes.</p>
+      <h2 class="card-title case-h2">How I built it</h2>
+      <p>No one asked for a fix. I raised the problem in a standup and came back a week or two later with a working solution, built from what already lived in our to-do channel and calendar invites. I prototyped the first version with AI assistance, then wrote and edited much of the code myself, and I still maintain it weekly as our work changes.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PART 2: INBOX (raised cream) -->
+<section class="section theme-raised">
+  <div class="container case-body">
+
+    <div class="case-block">
+      <p class="eyebrow">Part 2 &nbsp;·&nbsp; Incoming requests</p>
+      <h2 class="card-title case-h2">Choosing the simplest route to the same result</h2>
+      <p>Reminders covered the work we could schedule. The inboxes were the bigger problem: more than 100 emails a day, three accounts, and a team checking all of them by hand.</p>
+      <p>My first idea was a full in-world integration: a script in every rental box and relays in our in-world products, all reporting straight to Discord, plus a connection between each rental management system and Discord. When I scoped it, the cost was clear. We would have had to add a script to more than 2,000 rental boxes by hand, and while one of our rental systems already offered a Discord option, the other would have needed something built from scratch.</p>
+      <p>Then I looked at where the information already landed. Every one of those systems, and every customer message, already sent an email. Instead of building new connections into each source, I could relay the inboxes themselves. Same result for the team, a fraction of the work, and nothing to install in-world.</p>
+    </div>
+
+    <div class="case-block">
+      <h2 class="card-title case-h2">How it works</h2>
+      <p>Each account's inbox is connected to its own channel in the team's Discord. Like the reminders, it runs on tools we already had, with no server to host.</p>
+      <ol class="pipeline">
+        <li><span class="pipeline-num">1</span><p class="mini-title">Shared inbox</p><p class="small muted">A request, sale, notice or message arrives in that account's Gmail.</p></li>
+        <li><span class="pipeline-num">2</span><p class="mini-title">Google Apps Script</p><p class="small muted">A script in the account checks for new mail every few minutes.</p></li>
+        <li><span class="pipeline-num">3</span><p class="mini-title">Discord webhook</p><p class="small muted">Each email is posted as a card in that account's incoming channel.</p></li>
+        <li><span class="pipeline-num">4</span><p class="mini-title">Checkmark</p><p class="small muted">The team reacts once it's handled, and the card is marked done.</p></li>
+      </ol>
+    </div>
+
+    <div class="case-block">
+      <h2 class="card-title case-h2">What the team sees</h2>
+      <p>Each email becomes a card showing what kind of request it is, who it's for, and whether it's done. A pinned list at the top of the channel shows everything still open.</p>
+      <div class="chat-mock" role="img" aria-label="Example of an email card and the pinned open items list in the team's Discord channel">
+        <div class="chat-msg">
+          <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div class="chat-content">
+            <p class="chat-meta"><span class="chat-name">Account Inbox</span><span class="chat-tag">APP</span><span class="chat-time">Today at 10:12 AM</span></p>
+            <p class="chat-title">Support request</p>
+            <ul class="chat-list">
+              <li>To: Account support</li>
+              <li>From: Customer</li>
+              <li>"Hi, my parcel settings reset after the region restart. Can someone take a look?"</li>
+            </ul>
+            <p class="small" style="color: var(--dark-ink-muted)">Open</p>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div class="chat-content">
+            <p class="chat-meta"><span class="chat-name">Account Inbox</span><span class="chat-tag">APP</span><span class="chat-time">Today at 9:48 AM</span></p>
+            <p class="chat-title">New rental</p>
+            <ul class="chat-list">
+              <li>To: Account rentals</li>
+              <li>A new rental was started on a residential parcel.</li>
+            </ul>
+            <p class="chat-reaction"><span aria-hidden="true">&#10003;</span> 1</p>
+            <p class="small" style="color: var(--dark-ink-muted)">Done &nbsp;·&nbsp; removed after 24 hours</p>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v4l2 3H7l2-3z"/><path d="M12 11v9"/></svg></span>
+          <div class="chat-content">
+            <p class="chat-meta"><span class="chat-name">Account Inbox</span><span class="chat-tag">APP</span><span class="chat-time">Pinned</span></p>
+            <p class="chat-title">Open items</p>
+            <ul class="chat-list">
+              <li>Support request &nbsp;·&nbsp; 10:12 AM</li>
+              <li>Eviction notice &nbsp;·&nbsp; 8:30 AM</li>
+              <li>Customer message &nbsp;·&nbsp; Yesterday</li>
+            </ul>
+            <p class="small" style="color: var(--dark-ink-muted)">Last checked 10:15 AM</p>
+          </div>
+        </div>
+      </div>
+      <p class="small muted">Recreated example. Account names, customers and message details have been changed for confidentiality.</p>
+    </div>
+
+    <div class="case-block">
+      <h2 class="card-title case-h2">Design choices</h2>
+      <div class="designed-grid">
+        <div><h3 class="mini-title">One channel per account</h3><p class="muted">Each account's mail goes to its own channel, so the team always knows which client a request belongs to without opening it.</p></div>
+        <div><h3 class="mini-title">A checkmark means done</h3><p class="muted">The team already used checkmarks on reminders, so the inbox works the same way. One reaction marks a card as handled for everyone.</p></div>
+        <div><h3 class="mini-title">A pinned list of what's open</h3><p class="muted">Instead of scrolling the channel, the team checks one pinned list of everything not yet handled. Its "last checked" time also shows at a glance that the integration is still running.</p></div>
+        <div><h3 class="mini-title">Cleanup only after it's handled</h3><p class="muted">Cards are removed 24 hours after they're marked done, never just because they're old. An unhandled request can't quietly disappear, and the original email always stays in Gmail as a backup.</p></div>
+        <div><h3 class="mini-title">A filter for the noise</h3><p class="muted">Senders that never need action can be skipped, so the queue stays focused on real work.</p></div>
+        <div><h3 class="mini-title">A guide so it doesn't depend on me</h3><p class="muted">Wrote a README that explains how to use it and how to change its settings, so the team can run and adjust it without me.</p></div>
+      </div>
+    </div>
+
+    <div class="case-block">
+      <h2 class="card-title case-h2">How I built it</h2>
+      <p>I scoped the problem, chose the approach and defined what the integration had to do: route each account's mail to the right channel, show what's still open, and make sure nothing could be lost. Claude, an AI coding assistant, wrote the code. I made the calls on how it should behave, set it up in all three accounts, tested it, and wrote the guide for the team.</p>
     </div>
 
   </div>
@@ -199,17 +279,19 @@
   <div class="container case-body">
     <div class="case-block">
       <p class="eyebrow">Results</p>
-      <h2 class="section-title">No missed scheduled tasks since launch</h2>
-      <p class="lead">Since the system went live on October 3, 2026, the team hasn't missed a scheduled task. Daily checks, weekly payouts and reporting, and one-off dates like company meetings all arrive on time, and reminders for changes later in the year are already set and waiting. My manager has praised the system, and it's now part of how the team runs every day.</p>
+      <h2 class="section-title">The work comes to the team now</h2>
+      <p class="lead">Since the reminders went live on October 3, 2026, the team hasn't missed a scheduled task. Daily checks, weekly payouts and reporting, and one-off dates all arrive on time, and reminders for later in the year are already set and waiting.</p>
+      <p class="lead">The inbox integration went live on November 11, 2026. We reviewed it as a team the next morning, and my manager and teammates were glad to see it. Every new email now arrives in Discord as it comes in, and the team no longer checks the shared inboxes at all. What used to be three inboxes checked a few times an hour is now one queue the team works through and checks off.</p>
+      <p class="lead">One gap at launch: the integration only relays mail from the moment it went live, so we cleared older requests in the inboxes by hand before switching over fully.</p>
     </div>
     <div class="case-block">
       <p class="eyebrow">What I'd improve next</p>
-      <h2 class="card-title case-h2">Make it easy for everyone to edit</h2>
-      <p class="lead">Even with the guide, the notecard format still feels intimidating to my teammates, so I handle most of the updates. That makes me a single point of failure. Next, I'd add a fill-in-the-blank template for each reminder type and walk the team through adding one live, so anyone can keep it running without me.</p>
+      <h2 class="card-title case-h2">Measure it, and make it easy for everyone to edit</h2>
+      <p class="lead">Now that every request has a timestamp when it arrives and when it's marked done, I can measure how quickly we respond, something we had no way to see in the inboxes. On the reminders side, the notecard format still feels intimidating to my teammates, so I handle most of the updates. Next, I'd add a fill-in-the-blank template for each reminder type and walk the team through adding one live, so anyone can keep both systems running without me.</p>
     </div>
     <div class="case-takeaway">
       <p class="eyebrow">What this shows</p>
-      <p class="lead">When work keeps getting missed, the problem often isn't that people forget. It's that the system waits for them to remember. Sending the reminder to the team, on schedule, fixed what more channels and invites could not.</p>
+      <p class="lead">When work keeps getting missed, the problem often isn't that people forget. It's that the system waits for them to remember. And the best fix isn't always the most complete one: relaying three inboxes got the team the same result as scripting 2,000 rental boxes, in a fraction of the time.</p>
     </div>
   </div>
 </section>
