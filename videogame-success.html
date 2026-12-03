@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Critics and Players Agree? Kaela Baughs</title>
+<meta name="description" content="Case study: Kaela Baughs analyzed about 13,700 Metacritic video game releases in Python to see whether critic scores predict player scores, which genres both audiences agree on, and whether player mode matters.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Poppins:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header theme-cream">
+  <div class="container">
+    <a href="index.html" class="logo"><img src="assets/logo.svg" alt="Kaela Baughs, Business Analyst" width="189" height="56"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#what-i-do">What I do</a>
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- CASE HERO (cream) -->
+<section class="case-hero theme-cream">
+  <div class="container stack" style="gap: 24px">
+    <a href="index.html#case-studies" class="back-link small">&larr; All case studies</a>
+    <p class="eyebrow">Case study &nbsp;·&nbsp; Data analysis</p>
+    <h1 class="case-page-title">Do critics and players agree?</h1>
+    <p class="hero-intro">What makes a video game successful? With no sales data available, I measured success by how critics and players scored each release, then used Python to find where the two agree and where they split.</p>
+    <div class="case-meta">
+      <div><p class="small muted">Role</p><p>Solo analyst</p></div>
+      <div><p class="small muted">Context</p><p>Introduction to Data Science, Fall 2026</p></div>
+      <div><p class="small muted">Tools</p><p>Python, pandas, scikit-learn, SciPy, matplotlib, Google Colab</p></div>
+      <div><p class="small muted">Notebook</p><p><a href="https://github.com/kbaughs/kbaughs.github.io/blob/main/Videogame_Success.ipynb">Videogame_Success.ipynb</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY (dark green) -->
+<section class="section theme-green" id="summary">
+  <div class="container stack" style="gap: 40px">
+    <div class="case-body">
+      <div class="case-block">
+        <p class="eyebrow">Executive summary</p>
+        <h2 class="section-title">Critic scores alone are not a reliable guide to what players will enjoy.</h2>
+        <p class="lead">I started with a Kaggle dataset of about 18,000 Metacritic releases and cleaned it to roughly 13,700 releases from 2000 to 2020, each with at least 10 user reviews. I asked three questions. Do critic scores predict user scores, and has that changed over time? Which genres perform best consistently? Does single-player versus multiplayer matter?</p>
+        <p class="lead">I used linear regression and a yearly trend line, descriptive statistics with box plots, and t-tests. Critic and user scores move in the same direction, but critic scores explain only 29% of the variation in user scores, and the two have drifted apart since 2011. By 2020, critics averaged about 74 while players averaged about 66. Genre medians sit close together, with Role-Playing, Driving and Strategy showing the most agreement. Critics rated multiplayer releases higher while players preferred single-player, and both differences are statistically significant.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div><p class="stat">13,700</p><p class="small muted">releases analyzed, 2000 to 2020</p></div>
+      <div><p class="stat">29%</p><p class="small muted">of the variation in player scores explained by critic scores (R² = 0.29)</p></div>
+      <div><p class="stat">7.5 pts</p><p class="small muted">gap between critic and player averages in 2020, up from 0.1 in 2010</p></div>
+      <div><p class="stat">p &lt; 0.001</p><p class="small muted">for both player-mode tests: critics favor multiplayer, players favor single-player</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATASET (cream) -->
+<section class="section theme-cream" id="dataset">
+  <div class="container vg-wide stack" style="gap: 40px">
+    <div class="case-body">
+      <div class="case-block">
+        <p class="eyebrow">The dataset</p>
+        <h2 class="card-title case-h2">18,000 Metacritic releases, cleaned to 13,700</h2>
+        <p>I compared several Kaggle datasets and chose <a href="https://www.kaggle.com/datasets/brunovr/metacritic-videogames-data">Metacritic Video Games Data</a> because it had both critic and user scores plus the most supporting detail: platform, release date, developer, genre, player mode and review counts. Each row is one game on one platform, so a game released on three consoles appears three times. I treat each row as a release.</p>
+      </div>
+    </div>
+
+    <div class="vg-table-box">
+      <table class="doc-table">
+        <caption>Sample rows after cleaning (user score rescaled to 0 to 100)</caption>
+        <thead>
+          <tr><th scope="col">Name</th><th scope="col">Platform</th><th scope="col">Year</th><th scope="col" class="num">Critic</th><th scope="col" class="num">User</th><th scope="col">Main genre</th><th scope="col">Players</th><th scope="col" class="num">User reviews</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tony Hawk's Pro Skater 2</td><td>PlayStation</td><td>2000</td><td class="num">98</td><td class="num">74</td><td>Sports</td><td>1-2</td><td class="num">647</td></tr>
+          <tr><td>Grand Theft Auto IV</td><td>PlayStation 3</td><td>2008</td><td class="num">98</td><td class="num">76</td><td>Action Adventure</td><td>1 Player</td><td class="num">3,806</td></tr>
+          <tr><td>Super Mario Galaxy</td><td>Wii</td><td>2007</td><td class="num">97</td><td class="num">90</td><td>Action</td><td>No Online Multiplayer</td><td class="num">3,059</td></tr>
+          <tr><td>Grand Theft Auto V</td><td>PlayStation 3</td><td>2013</td><td class="num">97</td><td class="num">83</td><td>Action Adventure</td><td>Up to 16</td><td class="num">4,568</td></tr>
+          <tr><td>Red Dead Redemption 2</td><td>Xbox One</td><td>2018</td><td class="num">97</td><td class="num">78</td><td>Action Adventure</td><td>Up to 32</td><td class="num">3,186</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vg-split">
+      <div class="vg-text">
+        <h3 class="card-title">How I cleaned it</h3>
+        <p class="muted">Every step was a judgment call about what makes a fair comparison.</p>
+      </div>
+      <ol class="vg-steps" style="flex: 999 1 520px; min-width: 0">
+        <li><span class="vg-step-num">1</span><p>Removed duplicate rows and the unused critic-count column.</p></li>
+        <li><span class="vg-step-num">2</span><p>Converted user scores to numbers (some held text) and dropped releases without one.</p></li>
+        <li><span class="vg-step-num">3</span><p>Kept only releases with 10 or more user reviews, so a score from 2 people doesn't count the same as one from 2,000.</p></li>
+        <li><span class="vg-step-num">4</span><p>Rescaled user scores from 0 to 10 up to 0 to 100 so they compare directly with critic scores.</p></li>
+        <li><span class="vg-step-num">5</span><p>Pulled the year out of each release date and kept 2000 onward, since fewer than 50 releases came earlier.</p></li>
+        <li><span class="vg-step-num">6</span><p>Reduced each release's long genre list (some had 5 to 10 tags) to one main genre.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION 1 (raised cream) -->
+<section class="section theme-raised" id="q1">
+  <div class="container vg-wide stack" style="gap: 48px">
+    <div class="section-intro" style="max-width: 820px">
+      <p class="eyebrow">Question 1</p>
+      <h2 class="section-title">Do critic scores predict user scores, and has that changed over time?</h2>
+      <p class="lead muted"><strong style="font-weight: 500; color: var(--ink)">Hypothesis:</strong> games that critics praise are also well received by players.</p>
+    </div>
+
+    <div class="vg-split">
+      <div class="vg-text">
+        <h3 class="card-title case-h2">They move together, but loosely</h3>
+        <p class="vg-method">Method: linear regression, critic score against user score</p>
+        <p>Each 10-point rise in critic score goes with about a 6-point rise in user score. But critic scores explain only 29% of the variation in user scores, so a high critic score is not a reliable prediction for any single game.</p>
+        <p>The fitted line is also flatter than perfect agreement. Players score low-rated releases higher than critics do, and top-rated releases lower: a critic 90 predicts a player score of about 81.</p>
+        <div class="vg-nums">
+          <div><p class="vg-num">0.29</p><p class="small muted">R²</p></div>
+          <div><p class="vg-num">0.60</p><p class="small muted">slope</p></div>
+          <div><p class="vg-num">27.4</p><p class="small muted">intercept</p></div>
+        </div>
+      </div>
+      <figure class="vg-figure" style="flex: 1 1 400px">
+        <p style="font-weight: 500">Predicted user score by critic score</p>
+        <div class="vg-legend">
+          <span><svg aria-hidden="true" width="24" height="8"><line x1="1" x2="23" y1="4" y2="4" stroke="#2E6A45" stroke-width="2.5" stroke-linecap="round"/></svg>Regression line</span>
+          <span><svg aria-hidden="true" width="24" height="8"><line x1="1" x2="23" y1="4" y2="4" stroke="#8C8A82" stroke-width="1.5" stroke-dasharray="5 5"/></svg>Perfect agreement</span>
+        </div>
+        <svg viewBox="0 0 480 360" role="img" aria-label="The fitted regression line, user score equals 27.4 plus 0.60 times critic score, plotted against a dashed diagonal showing perfect agreement. The fitted line is flatter than the diagonal: it sits above it for low critic scores and below it for high ones.">
+          <g font-family="Poppins, Arial, sans-serif" font-size="12" fill="#5C5A53">
+            <line x1="50" x2="450" y1="320" y2="320" stroke="#D6CDBA"/><text x="42" y="324" text-anchor="end">10</text><text x="50" y="342" text-anchor="middle">10</text>
+            <line x1="50" x2="450" y1="223.3" y2="223.3" stroke="#D6CDBA"/><text x="42" y="227.3" text-anchor="end">40</text><text x="183.3" y="342" text-anchor="middle">40</text>
+            <line x1="50" x2="450" y1="126.7" y2="126.7" stroke="#D6CDBA"/><text x="42" y="130.7" text-anchor="end">70</text><text x="316.7" y="342" text-anchor="middle">70</text>
+            <line x1="50" x2="450" y1="30" y2="30" stroke="#D6CDBA"/><text x="42" y="34" text-anchor="end">100</text><text x="450" y="342" text-anchor="middle">100</text>
+          </g>
+          <line x1="50" y1="320" x2="450" y2="30" stroke="#8C8A82" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <line x1="50" y1="244.7" x2="450" y2="71.2" stroke="#2E6A45" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="138.9" cy="206.1" r="4.5" fill="#2E6A45" stroke="#FAF7F0" stroke-width="2"><title>Critic 30 predicts user 45</title></circle>
+          <circle cx="272.2" cy="148.3" r="4.5" fill="#2E6A45" stroke="#FAF7F0" stroke-width="2"><title>Critic 60 predicts user 63</title></circle>
+          <circle cx="405.6" cy="90.4" r="4.5" fill="#2E6A45" stroke="#FAF7F0" stroke-width="2"><title>Critic 90 predicts user 81</title></circle>
+          <g font-family="Poppins, Arial, sans-serif" font-size="12" fill="#1D1D1B">
+            <text x="132" y="192" text-anchor="end">30 → 45</text>
+            <text x="414" y="112">90 → 81</text>
+          </g>
+        </svg>
+        <figcaption>Critic score on the horizontal axis, predicted user score on the vertical, both 0 to 100. Drawn from the fitted model; the scatter of all releases is in the notebook.</figcaption>
+      </figure>
+    </div>
+
+    <div class="stack" style="gap: 20px; border-top: 1px solid var(--line); padding-top: 48px">
+      <div class="vg-split" style="align-items: flex-end">
+        <div class="vg-text" style="flex: 999 1 480px">
+          <h3 class="card-title case-h2">Since 2011, critics and players have split apart</h3>
+          <p class="vg-method">Method: average critic and user score by release year</p>
+          <p>In 2000, critics averaged 76.6 and players 77.9. By 2010 the two were nearly identical, 71.8 and 72.0. After that they diverged: critic scores climbed back to 73.8 by 2020 while player scores fell to 66.2. The original hypothesis held through 2010 and has grown weaker since.</p>
+        </div>
+        <div class="vg-legend" style="flex: 1 1 240px; flex-direction: column; align-items: flex-start">
+          <span><svg aria-hidden="true" width="24" height="8"><line x1="1" x2="23" y1="4" y2="4" stroke="#2E6A45" stroke-width="2" stroke-linecap="round"/></svg>Critics (Metacritic score)</span>
+          <span><svg aria-hidden="true" width="24" height="8"><line x1="1" x2="23" y1="4" y2="4" stroke="#B8862B" stroke-width="2" stroke-dasharray="7 4"/></svg>Players (user score, rescaled to 100)</span>
+        </div>
+      </div>
+      <figure class="vg-figure">
+        <svg viewBox="0 0 960 410" role="img" aria-label="Line chart of average critic and user scores by release year, 2000 to 2020. Critic scores fall to 68.8 in 2007 then rise to 73.8 by 2020. User scores fall steadily from 77.9 to 66.2. The lines cross between 2010 and 2011.">
+          <g font-family="Poppins, Arial, sans-serif" font-size="12" fill="#5C5A53">
+            <line x1="60" x2="840" y1="370" y2="370" stroke="#D6CDBA"/><text x="50" y="374" text-anchor="end">64</text>
+            <line x1="60" x2="840" y1="287.5" y2="287.5" stroke="#D6CDBA"/><text x="50" y="291.5" text-anchor="end">68</text>
+            <line x1="60" x2="840" y1="205" y2="205" stroke="#D6CDBA"/><text x="50" y="209" text-anchor="end">72</text>
+            <line x1="60" x2="840" y1="122.5" y2="122.5" stroke="#D6CDBA"/><text x="50" y="126.5" text-anchor="end">76</text>
+            <line x1="60" x2="840" y1="40" y2="40" stroke="#D6CDBA"/><text x="50" y="44" text-anchor="end">80</text>
+            <text x="60" y="396" text-anchor="middle">2000</text><text x="255" y="396" text-anchor="middle">2005</text><text x="450" y="396" text-anchor="middle">2010</text><text x="645" y="396" text-anchor="middle">2015</text><text x="840" y="396" text-anchor="middle">2020</text>
+            <line x1="469.5" x2="469.5" y1="50" y2="370" stroke="#8C8A82" stroke-dasharray="4 4"/><text x="477.5" y="62">Lines cross, 2010 to 2011</text>
+          </g>
+          <polyline points="60.0,110.8 99.0,128.3 138.0,158.2 177.0,182.4 216.0,190.4 255.0,201.9 294.0,255.1 333.0,270.9 372.0,236.9 411.0,226.0 450.0,208.9 489.0,225.5 528.0,225.4 567.0,228.6 606.0,214.4 645.0,197.8 684.0,198.1 723.0,177.4 762.0,179.5 801.0,165.0 840.0,168.6" fill="none" stroke="#2E6A45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="60.0,82.6 99.0,83.1 138.0,108.8 177.0,99.2 216.0,99.8 255.0,136.6 294.0,166.6 333.0,215.3 372.0,204.9 411.0,219.5 450.0,206.0 489.0,275.3 528.0,281.4 567.0,286.2 606.0,278.0 645.0,277.7 684.0,294.0 723.0,285.4 762.0,295.6 801.0,334.4 840.0,324.1" fill="none" stroke="#B8862B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
+          <g fill="#2E6A45" stroke="#FAF7F0" stroke-width="2">
+            <circle cx="60.0" cy="110.8" r="4"><title>2000 Critics: 76.6</title></circle><circle cx="99.0" cy="128.3" r="4"><title>2001 Critics: 75.7</title></circle><circle cx="138.0" cy="158.2" r="4"><title>2002 Critics: 74.3</title></circle><circle cx="177.0" cy="182.4" r="4"><title>2003 Critics: 73.1</title></circle><circle cx="216.0" cy="190.4" r="4"><title>2004 Critics: 72.7</title></circle><circle cx="255.0" cy="201.9" r="4"><title>2005 Critics: 72.1</title></circle><circle cx="294.0" cy="255.1" r="4"><title>2006 Critics: 69.6</title></circle><circle cx="333.0" cy="270.9" r="4"><title>2007 Critics: 68.8</title></circle><circle cx="372.0" cy="236.9" r="4"><title>2008 Critics: 70.5</title></circle><circle cx="411.0" cy="226.0" r="4"><title>2009 Critics: 71.0</title></circle><circle cx="450.0" cy="208.9" r="4"><title>2010 Critics: 71.8</title></circle><circle cx="489.0" cy="225.5" r="4"><title>2011 Critics: 71.0</title></circle><circle cx="528.0" cy="225.4" r="4"><title>2012 Critics: 71.0</title></circle><circle cx="567.0" cy="228.6" r="4"><title>2013 Critics: 70.9</title></circle><circle cx="606.0" cy="214.4" r="4"><title>2014 Critics: 71.5</title></circle><circle cx="645.0" cy="197.8" r="4"><title>2015 Critics: 72.3</title></circle><circle cx="684.0" cy="198.1" r="4"><title>2016 Critics: 72.3</title></circle><circle cx="723.0" cy="177.4" r="4"><title>2017 Critics: 73.3</title></circle><circle cx="762.0" cy="179.5" r="4"><title>2018 Critics: 73.2</title></circle><circle cx="801.0" cy="165.0" r="4"><title>2019 Critics: 73.9</title></circle><circle cx="840.0" cy="168.6" r="4"><title>2020 Critics: 73.8</title></circle>
+          </g>
+          <g fill="#B8862B" stroke="#FAF7F0" stroke-width="2">
+            <circle cx="60.0" cy="82.6" r="4"><title>2000 Players: 77.9</title></circle><circle cx="99.0" cy="83.1" r="4"><title>2001 Players: 77.9</title></circle><circle cx="138.0" cy="108.8" r="4"><title>2002 Players: 76.7</title></circle><circle cx="177.0" cy="99.2" r="4"><title>2003 Players: 77.1</title></circle><circle cx="216.0" cy="99.8" r="4"><title>2004 Players: 77.1</title></circle><circle cx="255.0" cy="136.6" r="4"><title>2005 Players: 75.3</title></circle><circle cx="294.0" cy="166.6" r="4"><title>2006 Players: 73.9</title></circle><circle cx="333.0" cy="215.3" r="4"><title>2007 Players: 71.5</title></circle><circle cx="372.0" cy="204.9" r="4"><title>2008 Players: 72.0</title></circle><circle cx="411.0" cy="219.5" r="4"><title>2009 Players: 71.3</title></circle><circle cx="450.0" cy="206.0" r="4"><title>2010 Players: 72.0</title></circle><circle cx="489.0" cy="275.3" r="4"><title>2011 Players: 68.6</title></circle><circle cx="528.0" cy="281.4" r="4"><title>2012 Players: 68.3</title></circle><circle cx="567.0" cy="286.2" r="4"><title>2013 Players: 68.1</title></circle><circle cx="606.0" cy="278.0" r="4"><title>2014 Players: 68.5</title></circle><circle cx="645.0" cy="277.7" r="4"><title>2015 Players: 68.5</title></circle><circle cx="684.0" cy="294.0" r="4"><title>2016 Players: 67.7</title></circle><circle cx="723.0" cy="285.4" r="4"><title>2017 Players: 68.1</title></circle><circle cx="762.0" cy="295.6" r="4"><title>2018 Players: 67.6</title></circle><circle cx="801.0" cy="334.4" r="4"><title>2019 Players: 65.7</title></circle><circle cx="840.0" cy="324.1" r="4"><title>2020 Players: 66.2</title></circle>
+          </g>
+          <g font-family="Poppins, Arial, sans-serif" font-size="13" fill="#1D1D1B">
+            <text x="852" y="172.6">Critics 73.8</text>
+            <text x="852" y="328.1">Players 66.2</text>
+          </g>
+        </svg>
+        <figcaption>Average score by release year. The vertical axis starts at 64 to show the change. Hover a point for its value.</figcaption>
+      </figure>
+      <details class="vg-details">
+        <summary>Show yearly averages as a table</summary>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th scope="col">Year</th><th scope="col" class="num">Critics</th><th scope="col" class="num">Players</th><th scope="col" class="num">Gap</th></tr></thead>
+            <tbody>
+              <tr><td>2000</td><td class="num">76.6</td><td class="num">77.9</td><td class="num">-1.4</td></tr>
+              <tr><td>2002</td><td class="num">74.3</td><td class="num">76.7</td><td class="num">-2.4</td></tr>
+              <tr><td>2004</td><td class="num">72.7</td><td class="num">77.1</td><td class="num">-4.4</td></tr>
+              <tr><td>2006</td><td class="num">69.6</td><td class="num">73.9</td><td class="num">-4.3</td></tr>
+              <tr><td>2008</td><td class="num">70.5</td><td class="num">72.0</td><td class="num">-1.6</td></tr>
+              <tr><td>2010</td><td class="num">71.8</td><td class="num">72.0</td><td class="num">-0.1</td></tr>
+              <tr><td>2011</td><td class="num">71.0</td><td class="num">68.6</td><td class="num">+2.4</td></tr>
+              <tr><td>2014</td><td class="num">71.5</td><td class="num">68.5</td><td class="num">+3.1</td></tr>
+              <tr><td>2017</td><td class="num">73.3</td><td class="num">68.1</td><td class="num">+5.2</td></tr>
+              <tr><td>2020</td><td class="num">73.8</td><td class="num">66.2</td><td class="num">+7.5</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top: 8px">Selected years. Gap is critics minus players. All 21 years are in the notebook.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION 2 (cream) -->
+<section class="section theme-cream" id="q2">
+  <div class="container vg-wide stack" style="gap: 32px">
+    <div class="vg-split" style="align-items: flex-end">
+      <div class="section-intro" style="flex: 999 1 480px; max-width: 820px">
+        <p class="eyebrow">Question 2</p>
+        <h2 class="section-title">Which genres perform best with both audiences?</h2>
+        <p class="vg-method">Method: descriptive statistics and box plots for the 10 genres with 100 or more releases, leaving out catch-all labels like General and Miscellaneous</p>
+      </div>
+      <div class="vg-legend" style="flex: 1 1 240px; flex-direction: column; align-items: flex-start">
+        <span><svg aria-hidden="true" width="14" height="14"><circle cx="7" cy="7" r="6" fill="#2E6A45"/></svg>Critics, average score</span>
+        <span><svg aria-hidden="true" width="14" height="14"><rect x="2.5" y="2.5" width="9" height="9" fill="#B8862B" transform="rotate(45 7 7)"/></svg>Players, average score</span>
+      </div>
+    </div>
+    <div class="vg-split">
+      <figure class="vg-figure vg-full">
+        <svg viewBox="0 0 960 470" role="img" aria-label="Dot plot of average critic and user score for ten genres, sorted from most to least agreement. Driving, Role-Playing and Action Adventure differ by less than 0.2 points. Sports differs by 7.0 and Racing by 8.8, with critics higher in both.">
+          <g font-family="Poppins, Arial, sans-serif" font-size="12" fill="#5C5A53">
+            <line x1="180" x2="180" y1="30" y2="430" stroke="#D6CDBA"/><text x="180" y="454" text-anchor="middle">60</text>
+            <line x1="340" x2="340" y1="30" y2="430" stroke="#D6CDBA"/><text x="340" y="454" text-anchor="middle">65</text>
+            <line x1="500" x2="500" y1="30" y2="430" stroke="#D6CDBA"/><text x="500" y="454" text-anchor="middle">70</text>
+            <line x1="660" x2="660" y1="30" y2="430" stroke="#D6CDBA"/><text x="660" y="454" text-anchor="middle">75</text>
+            <line x1="820" x2="820" y1="30" y2="430" stroke="#D6CDBA"/><text x="820" y="454" text-anchor="middle">80</text>
+            <text x="900" y="20" text-anchor="end">Gap</text>
+          </g>
+          <g font-family="Poppins, Arial, sans-serif" font-size="13" fill="#1D1D1B">
+            <text x="166" y="54" text-anchor="end">Driving</text><text x="900" y="54" text-anchor="end">0.0</text>
+            <text x="166" y="94" text-anchor="end">Role-Playing</text><text x="900" y="94" text-anchor="end">0.1</text>
+            <text x="166" y="134" text-anchor="end">Action Adventure</text><text x="900" y="134" text-anchor="end">0.2</text>
+            <text x="166" y="174" text-anchor="end">Strategy</text><text x="900" y="174" text-anchor="end">0.9</text>
+            <text x="166" y="214" text-anchor="end">Action</text><text x="900" y="214" text-anchor="end">1.0</text>
+            <text x="166" y="254" text-anchor="end">Simulation</text><text x="900" y="254" text-anchor="end">2.2</text>
+            <text x="166" y="294" text-anchor="end">Adventure</text><text x="900" y="294" text-anchor="end">2.4</text>
+            <text x="166" y="334" text-anchor="end">Puzzle</text><text x="900" y="334" text-anchor="end">4.5</text>
+            <text x="166" y="374" text-anchor="end">Sports</text><text x="900" y="374" text-anchor="end">7.0</text>
+            <text x="166" y="414" text-anchor="end">Racing</text><text x="900" y="414" text-anchor="end">8.8</text>
+          </g>
+          <g stroke="#8C8A82" stroke-width="2">
+            <line x1="564.6" x2="565.5" y1="50" y2="50"/><line x1="593.3" x2="597.2" y1="90" y2="90"/><line x1="534.9" x2="541.1" y1="130" y2="130"/><line x1="564.3" x2="594.3" y1="170" y2="170"/><line x1="499.0" x2="530.1" y1="210" y2="210"/><line x1="443.9" x2="515.4" y1="250" y2="250"/><line x1="480.9" x2="557.6" y1="290" y2="290"/><line x1="497.6" x2="640.6" y1="330" y2="330"/><line x1="448.1" x2="673.6" y1="370" y2="370"/><line x1="299.3" x2="579.9" y1="410" y2="410"/>
+          </g>
+          <g fill="#2E6A45" stroke="#F4EFE4" stroke-width="2">
+            <circle cx="564.6" cy="50" r="6"><title>Driving, critics: 72.0 (622 releases)</title></circle>
+            <circle cx="597.2" cy="90" r="6"><title>Role-Playing, critics: 73.0 (1,545 releases)</title></circle>
+            <circle cx="541.1" cy="130" r="6"><title>Action Adventure, critics: 71.3 (1,893 releases)</title></circle>
+            <circle cx="594.3" cy="170" r="6"><title>Strategy, critics: 72.9 (1,151 releases)</title></circle>
+            <circle cx="530.1" cy="210" r="6"><title>Action, critics: 70.9 (4,631 releases)</title></circle>
+            <circle cx="515.4" cy="250" r="6"><title>Simulation, critics: 70.5 (405 releases)</title></circle>
+            <circle cx="557.6" cy="290" r="6"><title>Adventure, critics: 71.8 (787 releases)</title></circle>
+            <circle cx="640.6" cy="330" r="6"><title>Puzzle, critics: 74.4 (107 releases)</title></circle>
+            <circle cx="673.6" cy="370" r="6"><title>Sports, critics: 75.4 (1,031 releases)</title></circle>
+            <circle cx="579.9" cy="410" r="6"><title>Racing, critics: 72.5 (203 releases)</title></circle>
+          </g>
+          <g fill="#B8862B" stroke="#F4EFE4" stroke-width="2">
+            <rect x="560.0" y="44.5" width="11" height="11" transform="rotate(45 565.5 50)"><title>Driving, players: 72.0 (622 releases)</title></rect>
+            <rect x="587.8" y="84.5" width="11" height="11" transform="rotate(45 593.3 90)"><title>Role-Playing, players: 72.9 (1,545 releases)</title></rect>
+            <rect x="529.4" y="124.5" width="11" height="11" transform="rotate(45 534.9 130)"><title>Action Adventure, players: 71.1 (1,893 releases)</title></rect>
+            <rect x="558.8" y="164.5" width="11" height="11" transform="rotate(45 564.3 170)"><title>Strategy, players: 72.0 (1,151 releases)</title></rect>
+            <rect x="493.5" y="204.5" width="11" height="11" transform="rotate(45 499.0 210)"><title>Action, players: 70.0 (4,631 releases)</title></rect>
+            <rect x="438.4" y="244.5" width="11" height="11" transform="rotate(45 443.9 250)"><title>Simulation, players: 68.2 (405 releases)</title></rect>
+            <rect x="475.4" y="284.5" width="11" height="11" transform="rotate(45 480.9 290)"><title>Adventure, players: 69.4 (787 releases)</title></rect>
+            <rect x="492.1" y="324.5" width="11" height="11" transform="rotate(45 497.6 330)"><title>Puzzle, players: 69.9 (107 releases)</title></rect>
+            <rect x="442.6" y="364.5" width="11" height="11" transform="rotate(45 448.1 370)"><title>Sports, players: 68.4 (1,031 releases)</title></rect>
+            <rect x="293.8" y="404.5" width="11" height="11" transform="rotate(45 299.3 410)"><title>Racing, players: 63.7 (203 releases)</title></rect>
+          </g>
+        </svg>
+        <figcaption>Average score by genre, sorted from most to least agreement. Gap is the difference in points. The horizontal axis starts at 60.</figcaption>
+      </figure>
+      <div class="vg-text vg-below">
+        <h3 class="card-title case-h2">Role-Playing is the genre both sides agree on</h3>
+        <p>Genre medians sit close together, 72 to 78 for critics. Driving, Role-Playing and Action Adventure show near-perfect agreement, and Role-Playing has the highest player average (72.9) and player median (76).</p>
+        <p>The gaps are where it gets interesting. Sports has the highest critic average (75.4), but players rate it 7 points lower. Racing has the widest gap of all: 72.5 from critics, 63.7 from players.</p>
+        <p class="muted" style="padding-top: 14px; border-top: 1px solid var(--line)"><strong style="font-weight: 500; color: var(--ink)">Best with both audiences:</strong> Role-Playing, Driving, Action Adventure and Strategy.</p>
+      </div>
+    </div>
+    <details class="vg-details">
+      <summary>Show genre statistics as a table</summary>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th scope="col">Genre</th><th scope="col" class="num">Releases</th><th scope="col" class="num">Critic avg</th><th scope="col" class="num">Critic median</th><th scope="col" class="num">Player avg</th><th scope="col" class="num">Player median</th></tr></thead>
+          <tbody>
+            <tr><td>Action</td><td class="num">4,631</td><td class="num">70.9</td><td class="num">73</td><td class="num">70.0</td><td class="num">73</td></tr>
+            <tr><td>Action Adventure</td><td class="num">1,893</td><td class="num">71.3</td><td class="num">73</td><td class="num">71.1</td><td class="num">74</td></tr>
+            <tr><td>Adventure</td><td class="num">787</td><td class="num">71.8</td><td class="num">73</td><td class="num">69.4</td><td class="num">71</td></tr>
+            <tr><td>Driving</td><td class="num">622</td><td class="num">72.0</td><td class="num">75</td><td class="num">72.0</td><td class="num">75</td></tr>
+            <tr><td>Puzzle</td><td class="num">107</td><td class="num">74.4</td><td class="num">76</td><td class="num">69.9</td><td class="num">74</td></tr>
+            <tr><td>Racing</td><td class="num">203</td><td class="num">72.5</td><td class="num">74</td><td class="num">63.7</td><td class="num">65</td></tr>
+            <tr><td>Role-Playing</td><td class="num">1,545</td><td class="num">73.0</td><td class="num">74</td><td class="num">72.9</td><td class="num">76</td></tr>
+            <tr><td>Simulation</td><td class="num">405</td><td class="num">70.5</td><td class="num">72</td><td class="num">68.2</td><td class="num">72</td></tr>
+            <tr><td>Sports</td><td class="num">1,031</td><td class="num">75.4</td><td class="num">78</td><td class="num">68.4</td><td class="num">73</td></tr>
+            <tr><td>Strategy</td><td class="num">1,151</td><td class="num">72.9</td><td class="num">75</td><td class="num">72.0</td><td class="num">75</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- QUESTION 3 (raised cream) -->
+<section class="section theme-raised" id="q3">
+  <div class="container vg-wide stack" style="gap: 32px">
+    <div class="section-intro" style="max-width: 820px">
+      <p class="eyebrow">Question 3</p>
+      <h2 class="section-title">Does single-player versus multiplayer matter?</h2>
+      <p class="vg-method">Method: Welch's two-sample t-tests on critic and user scores, 1,378 single-player releases against 4,977 multiplayer releases. I used the unequal-variance version because the two groups differ so much in size.</p>
+      <p class="lead muted"><strong style="font-weight: 500; color: var(--ink)">Null hypothesis:</strong> there is no difference in average scores between single-player and multiplayer releases.</p>
+    </div>
+    <div class="vg-split">
+      <figure class="vg-figure vg-full">
+        <div class="vg-legend">
+          <span><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6" fill="none" stroke="#5C5A53" stroke-width="2"/></svg>Single-player</span>
+          <span><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#5C5A53"/></svg>Multiplayer</span>
+        </div>
+        <svg viewBox="0 0 960 190" role="img" aria-label="Average scores by player mode. Critics: single-player 70.1, multiplayer 73.1. Players: single-player 74.6, multiplayer 70.9.">
+          <g font-family="Poppins, Arial, sans-serif" font-size="12" fill="#5C5A53">
+            <line x1="200" x2="200" y1="20" y2="150" stroke="#D6CDBA"/><text x="200" y="176" text-anchor="middle">66</text>
+            <line x1="360" x2="360" y1="20" y2="150" stroke="#D6CDBA"/><text x="360" y="176" text-anchor="middle">69</text>
+            <line x1="520" x2="520" y1="20" y2="150" stroke="#D6CDBA"/><text x="520" y="176" text-anchor="middle">72</text>
+            <line x1="680" x2="680" y1="20" y2="150" stroke="#D6CDBA"/><text x="680" y="176" text-anchor="middle">75</text>
+            <line x1="840" x2="840" y1="20" y2="150" stroke="#D6CDBA"/><text x="840" y="176" text-anchor="middle">78</text>
+          </g>
+          <line x1="418.7" x2="578.9" y1="55" y2="55" stroke="#8C8A82" stroke-width="2"/>
+          <circle cx="418.7" cy="55" r="7" fill="#FAF7F0" stroke="#2E6A45" stroke-width="2.5"><title>Critics, single-player: 70.1</title></circle>
+          <circle cx="578.9" cy="55" r="7" fill="#2E6A45" stroke="#FAF7F0" stroke-width="2"><title>Critics, multiplayer: 73.1</title></circle>
+          <line x1="461.3" x2="658.7" y1="115" y2="115" stroke="#8C8A82" stroke-width="2"/>
+          <circle cx="658.7" cy="115" r="7" fill="#FAF7F0" stroke="#B8862B" stroke-width="2.5"><title>Players, single-player: 74.6</title></circle>
+          <circle cx="461.3" cy="115" r="7" fill="#B8862B" stroke="#FAF7F0" stroke-width="2"><title>Players, multiplayer: 70.9</title></circle>
+          <g font-family="Poppins, Arial, sans-serif" font-size="13" fill="#1D1D1B">
+            <text x="186" y="59" text-anchor="end">Critics</text>
+            <text x="186" y="119" text-anchor="end">Players</text>
+          </g>
+          <g font-family="Poppins, Arial, sans-serif" font-size="12" fill="#1D1D1B" text-anchor="middle">
+            <text x="418.7" y="39">Single 70.1</text><text x="578.9" y="39">Multi 73.1</text>
+            <text x="658.7" y="99">Single 74.6</text><text x="461.3" y="99">Multi 70.9</text>
+          </g>
+        </svg>
+        <figcaption>Average score by player mode. The horizontal axis runs from 66 to 78 to show the difference.</figcaption>
+      </figure>
+      <div class="vg-text vg-below">
+        <h3 class="card-title case-h2">Critics and players want opposite things</h3>
+        <p>Critics rated multiplayer releases 3 points higher. Players did the reverse, rating single-player releases almost 4 points higher. Both differences are statistically significant, so I rejected the null hypothesis.</p>
+        <div class="vg-rows">
+          <div><p>Critic scores</p><p class="muted">t = -7.6, p &lt; 0.001</p></div>
+          <div><p>User scores</p><p class="muted">t = 9.2, p &lt; 0.001</p></div>
+        </div>
+        <p class="small muted"><strong style="font-weight: 500; color: var(--ink)">Limitation:</strong> about 7,400 releases were left out because their player labels, such as "No info" or "No Online Multiplayer," were too vague to sort.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS (dark) -->
+<section class="section theme-dark">
+  <div class="container vg-wide stack" style="gap: 40px">
+    <div class="section-intro">
+      <p class="eyebrow">Recommendations</p>
+      <h2 class="section-title">What each audience should do with this</h2>
+    </div>
+    <div class="vg-recs">
+      <div>
+        <h3 class="card-title">Studios and publishers</h3>
+        <p>Critic approval does not guarantee player approval. Give player feedback the same weight as reviews.</p>
+        <p>Don't assume multiplayer is the safer bet. Players rate single-player releases higher than critics would suggest.</p>
+      </div>
+      <div>
+        <h3 class="card-title">Players</h3>
+        <p>Don't rely on critic scores alone, especially for releases after 2011. Check user scores too; they are just as useful.</p>
+      </div>
+      <div>
+        <h3 class="card-title">Future analysis</h3>
+        <p>A cleaner player-mode label would bring back the roughly 7,400 releases left out of Question 3.</p>
+        <p>Limiting each release to one or two genres would make the main genre less of a judgment call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORKED (cream) -->
+<section class="section theme-cream">
+  <div class="container case-body">
+    <div class="case-block">
+      <p class="eyebrow">How I worked</p>
+      <h2 class="card-title case-h2">Scope, check, then conclude</h2>
+      <div class="designed-grid">
+        <div><h3 class="mini-title">Cut five questions down to three</h3><p class="muted">I started with five research questions. As the work went on, two of them stopped adding anything, so I dropped them and went deeper on the three that mattered.</p></div>
+        <div><h3 class="mini-title">Reframed success around the data I had</h3><p class="muted">The dataset has no sales or revenue, so I defined success as how critics and players scored each release, and built every question around that.</p></div>
+        <div><h3 class="mini-title">Used AI, but checked it</h3><p class="muted">Google Colab's AI assistant wrote parts of the code. Several lines needed fixing before they ran correctly, from missing brackets to the wrong variables, so I reviewed everything it produced. I also used it to restate test output in plainer terms.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT (green) -->
+<section class="section-tight theme-green">
+  <div class="container case-next">
+    <a href="index.html#case-studies" class="button button-outline">&larr; Back to case studies</a>
+    <a href="https://github.com/kbaughs/kbaughs.github.io/blob/main/Videogame_Success.ipynb" class="button button-primary">View the notebook</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Kaela Baughs &nbsp;·&nbsp; Business Analyst</p>
+    <p>Data: Metacritic Video Games Data, Kaggle</p>
+  </div>
+</footer>
+
+</body>
+</html>

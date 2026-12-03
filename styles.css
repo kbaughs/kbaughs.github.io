@@ -942,3 +942,43 @@ a:focus-visible {
   height: 190px;
   object-fit: contain;
 }
+
+/* ---------- Data case study (video game analysis) ---------- */
+
+.case-featured { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; gap: 40px 56px; }
+.case-featured > .stack { flex: 999 1 460px; min-width: 0; gap: 22px; }
+.case-featured figure { flex: 1 1 320px; min-width: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.case-featured .case-result { margin-top: 0; }
+.case-stats { display: flex; flex-wrap: wrap; gap: 20px 32px; border-top: 1px solid var(--dark-line); padding-top: 20px; }
+.case-stats > div { flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.vg-wide { max-width: 1100px; }
+.vg-split { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start; }
+.vg-split > .vg-text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.vg-split > .vg-figure { flex: 999 1 520px; }
+.vg-split > .vg-figure.vg-full { flex-basis: 100%; }
+.vg-split > .vg-text.vg-below { flex: 1 1 100%; max-width: 760px; }
+.vg-figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.vg-figure > svg { display: block; width: 100%; height: auto; }
+.vg-legend svg { flex: none; }
+.vg-figure figcaption { font-size: 12px; line-height: 18px; color: var(--ink-muted); }
+.vg-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.vg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.theme-dark .vg-legend { color: var(--dark-ink-muted); }
+.vg-num { font-size: 28px; line-height: 34px; font-weight: 300; color: var(--sage); }
+.vg-nums { display: flex; flex-wrap: wrap; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+.vg-nums > div { flex: 1 1 90px; }
+.vg-method { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.vg-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.vg-steps li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.vg-steps .vg-step-num { flex: none; width: 24px; font-size: 20px; font-weight: 300; color: var(--sage); }
+.vg-table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); padding: 0 16px; }
+.vg-table-box .doc-table { min-width: 720px; }
+.vg-table-box caption { text-align: left; padding: 14px 0 6px; font-size: 13px; color: var(--ink-muted); }
+.doc-table .num { text-align: right; padding-right: 20px; }
+.vg-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--sage); font-weight: 500; font-size: 14px; }
+.vg-details .doc-table { min-width: 420px; }
+.vg-rows { border-top: 1px solid var(--line); }
+.vg-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.vg-recs { display: flex; flex-wrap: wrap; gap: 24px; }
+.vg-recs > div { flex: 1 1 300px; min-width: 0; background: var(--dark-surface-raised); border-radius: var(--radius-md); padding: 28px; display: flex; flex-direction: column; gap: 12px; }

@@ -129,8 +129,38 @@
     </div>
     <div class="cases">
 
+      <article class="case case-featured">
+        <div class="stack">
+          <div class="stack" style="gap: 8px"><p class="small muted">Data analysis &nbsp;·&nbsp; Introduction to Data Science &nbsp;·&nbsp; Fall 2026</p><h3 class="case-title">Do critics and players agree?</h3></div>
+          <div class="stack" style="gap: 14px">
+            <div><p class="case-label">Problem</p><p>What makes a video game successful? With no sales data available, I defined success as how critics and players scored each release, and asked where the two agree.</p></div>
+            <div><p class="case-label">Approach</p><p>Cleaned about 18,000 Metacritic releases down to 13,700 from 2000 to 2020, then used linear regression, yearly trends, genre statistics and t-tests in Python to answer three questions.</p></div>
+          </div>
+          <div class="case-stats">
+            <div><p class="stat">29%</p><p class="small muted">of the variation in player scores explained by critic scores</p></div>
+            <div><p class="stat">7.5 pts</p><p class="small muted">gap between critics and players by 2020, up from 0.1 in 2010</p></div>
+            <div><p class="stat">p &lt; 0.001</p><p class="small muted">critics favor multiplayer, players favor single-player</p></div>
+          </div>
+          <p class="small muted">Python &nbsp;·&nbsp; pandas &nbsp;·&nbsp; scikit-learn &nbsp;·&nbsp; SciPy &nbsp;·&nbsp; matplotlib</p>
+          <p><a href="videogame-success.html" class="case-link">Read the full case study &rarr;</a></p>
+        </div>
+        <figure>
+          <p style="font-size: 14px; font-weight: 500">Average score by release year, 2000 to 2020</p>
+          <div class="vg-legend">
+            <span><svg aria-hidden="true" width="24" height="8"><line x1="1" x2="23" y1="4" y2="4" stroke="#8FBF9C" stroke-width="2" stroke-linecap="round"/></svg>Critics</span>
+            <span><svg aria-hidden="true" width="24" height="8"><line x1="1" x2="23" y1="4" y2="4" stroke="#D4AA55" stroke-width="2" stroke-dasharray="6 4"/></svg>Players</span>
+          </div>
+          <svg viewBox="0 0 460 170" width="100%" style="display: block; height: auto" role="img" aria-label="Critic and player averages track closely until 2010, then split: critics rise to 73.8 by 2020 while players fall to 66.2.">
+            <line x1="10" x2="430" y1="150" y2="150" stroke="#3A3933"/><line x1="10" x2="430" y1="85" y2="85" stroke="#3A3933"/><line x1="10" x2="430" y1="20" y2="20" stroke="#3A3933"/>
+            <polyline points="10.0,47.9 31.0,54.8 52.0,66.6 73.0,76.1 94.0,79.3 115.0,83.8 136.0,104.7 157.0,111.0 178.0,97.6 199.0,93.3 220.0,86.6 241.0,93.1 262.0,93.0 283.0,94.3 304.0,88.7 325.0,82.2 346.0,82.3 367.0,74.1 388.0,75.0 409.0,69.2 430.0,70.7" fill="none" stroke="#8FBF9C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <polyline points="10.0,36.8 31.0,37.0 52.0,47.1 73.0,43.3 94.0,43.5 115.0,58.1 136.0,69.9 157.0,89.0 178.0,85.0 199.0,90.7 220.0,85.4 241.0,112.7 262.0,115.1 283.0,117.0 304.0,113.7 325.0,113.6 346.0,120.0 367.0,116.7 388.0,120.7 409.0,136.0 430.0,131.9" fill="none" stroke="#D4AA55" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+          </svg>
+          <div class="small muted" style="display: flex; justify-content: space-between"><span>2000</span><span>2010</span><span>2020</span></div>
+        </figure>
+      </article>
+
       <article class="case">
-        <div class="stack" style="gap: 8px"><p class="small muted">HPE &nbsp;·&nbsp; Business Process Analyst &nbsp;·&nbsp; 2017 to 2019</p><h3 class="case-title">Ending repeat Severity 1 SLA breaches</h3></div>
+        <div class="stack" style="gap: 8px"><p class="small muted">HPE&nbsp;·&nbsp; Business Process Analyst &nbsp;·&nbsp; 2017 to 2019</p><h3 class="case-title">Ending repeat Severity 1 SLA breaches</h3></div>
         <div class="stack" style="gap: 14px">
           <div><p class="case-label">Problem</p><p>Critical outages for a Fortune 500 client were consistently running past a 6-hour SLA, sometimes into the next day, because parts and technicians were dispatched separately and rarely arrived together.</p></div>
           <div><p class="case-label">Approach</p><p>Spotted the coordination gap, then designed a cross-functional outage bridge with a weekly on-call rotation, wrote the hourly update and RCA templates, and ran mock calls so the team was ready before a real outage.</p></div>
