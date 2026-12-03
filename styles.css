@@ -1015,3 +1015,17 @@ a:focus-visible {
 .mini-key { background: var(--dark-sage-soft); border-color: var(--dark-sage-soft); }
 .mini-note { font-size: 12px; line-height: 16px; color: var(--dark-ink-muted); padding-left: 12px; }
 .report-rows > div p:last-child { white-space: nowrap; }
+
+/* Phones keep the earlier, simpler case study cards */
+.mobile-only { display: none; }
+@media (max-width: 760px) {
+  .desk-only { display: none !important; }
+  .mobile-only { display: block; }
+  .case-result.mobile-only { display: flex; }
+  .case-featured { padding: 36px; flex-direction: column; gap: 40px; }
+  .case-featured > .stack, .case-featured figure { flex: none; }
+  .case-featured .case-result { margin-top: 0; }
+  .cases > .case { order: 2; }
+  .cases > .case-first { order: 0; }
+  .cases > .case-second { order: 1; }
+}
